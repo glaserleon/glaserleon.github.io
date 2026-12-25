@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitals &amp; Volumes — Nursing tools, built by a nursing student</title>
+<meta name="description" content="Dimensional-analysis workbooks, NCLEX-style quiz packs, and 3D-printed clinical implements. One method. Zero memorization. Units that cancel.">
+<meta name="theme-color" content="#17211c">
+<!-- Open Graph: add an og:image (1200×630) once you have one -->
+<meta property="og:title" content="Vitals &amp; Volumes">
+<meta property="og:description" content="Nurse-built study tools: DA workbooks, NCLEX-style quiz packs, 3D-printed clinical implements.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vitalsandvolumes.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317211c'/%3E%3Cpath d='M4 16h6l2-7 4 14 3-9 2 2h7' fill='none' stroke='%233fd08a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f8f6f1;
+    --card:#fffdf8;
+    --ink:#17211c;
+    --ink-soft:#5a655e;
+    --accent:#0c7a5c;
+    --accent-bright:#3fd08a;
+    --line:#ddd8ca;
+    --radius:8px;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--serif);background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 22px}
+  a{color:var(--accent)}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  /* ── kicker labels (matches the workbook's uppercase/letter-spaced style) ── */
+  .kicker{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+
+  /* ── header ── */
+  .site-header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 22px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand svg{flex:none}
+  .brand-name{font-family:var(--sans);font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+  .brand-name .amp{color:var(--accent);font-style:italic;font-family:var(--serif);letter-spacing:0}
+  .nav-links{display:flex;align-items:center;gap:22px;flex-wrap:wrap;list-style:none}
+  .nav-links a{font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink);padding:4px 0;border-bottom:2px solid transparent}
+  .nav-links a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+  .btn{display:inline-block;font-family:var(--sans);font-weight:700;font-size:.85rem;letter-spacing:.04em;text-decoration:none;padding:11px 20px;border-radius:var(--radius);border:1.5px solid var(--ink);transition:transform .12s ease,background .12s ease,color .12s ease}
+  .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn-primary:hover{background:#0a6a50;transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper);transform:translateY(-1px)}
+  .btn-sm{padding:8px 14px;font-size:.78rem}
+
+  /* ── hero ── */
+  .hero{padding:84px 0 56px;text-align:center}
+  .hero h1{font-size:clamp(2.1rem,5.5vw,3.4rem);line-height:1.12;margin:.35em auto .5em;max-width:18ch}
+  .hero .lede{max-width:58ch;margin:0 auto 2em;color:var(--ink-soft);font-size:1.08rem}
+  .hero .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  /* ── ECG divider ── */
+  .ecg{display:block;width:100%;height:72px}
+  .ecg path{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  .ecg-on-paper path{stroke:var(--accent)}
+  .ecg-on-ink path{stroke:var(--accent-bright)}
+  .ecg path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 5s ease-out forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @media (prefers-reduced-motion:reduce){.ecg path{animation:none;stroke-dashoffset:0}}
+
+  /* ── motto band ── */
+  .motto{background:var(--ink);color:var(--paper);padding:56px 0;text-align:center}
+  .motto blockquote{font-size:clamp(1.2rem,3vw,1.6rem);font-style:italic;max-width:34ch;margin:0 auto .8em;line-height:1.4}
+  .motto cite{font-family:var(--sans);font-style:normal;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-bright)}
+
+  /* ── sections ── */
+  section{padding:72px 0}
+  .section-head{text-align:center;margin-bottom:44px}
+  .section-head h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-top:.3em}
+
+  /* ── product cards ── */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;display:flex;flex-direction:column;gap:12px;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+  .card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 24px rgba(23,33,28,.08)}
+  .card h3{font-size:1.25rem;line-height:1.25}
+  .card p{color:var(--ink-soft);font-size:.98rem;flex:1}
+  .badge{align-self:flex-start;font-family:var(--sans);font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:99px;border:1px solid var(--accent);color:var(--accent)}
+  .badge-soon{border-color:var(--line);color:var(--ink-soft)}
+  .price{font-family:var(--sans);font-size:.85rem;font-weight:600;color:var(--ink)}
+  .card .link{font-family:var(--sans);font-weight:700;font-size:.85rem;text-decoration:none;color:var(--accent)}
+  .card .link:hover{text-decoration:underline}
+
+  /* ── method ── */
+  .method-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+  @media (max-width:760px){.method-grid{grid-template-columns:1fr}}
+  .rules{list-style:none;counter-reset:rule;margin-top:1.2em}
+  .rules li{counter-increment:rule;padding:.55em 0 .55em 2.4em;position:relative;border-bottom:1px dashed var(--line)}
+  .rules li::before{content:counter(rule);position:absolute;left:0;top:.55em;width:1.7em;height:1.7em;border-radius:50%;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .example{background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:28px 24px;text-align:center}
+  .example .setup{font-family:var(--sans);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-bright);margin-bottom:1.2em}
+  .train{font-size:1.15rem;display:flex;align-items:center;justify-content:center;gap:.5em;flex-wrap:wrap}
+  .frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.3}
+  .frac .den{border-top:2px solid currentColor;padding-top:.1em}
+  .train del{color:var(--accent-bright);text-decoration-thickness:2px}
+  .example .caption{font-family:var(--sans);font-size:.8rem;color:#b9c4bd;margin-top:1.2em;font-style:italic}
+
+  /* ── honesty strip ── */
+  .honesty{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media (max-width:640px){.honesty{grid-template-columns:1fr}}
+  .honesty>div{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--card)}
+  .honesty h3{font-family:var(--sans);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.7em}
+  .honesty ul{list-style:none}
+  .honesty li{padding:.3em 0 .3em 1.4em;position:relative;font-size:.95rem;color:var(--ink-soft)}
+  .honesty li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+
+  /* ── email capture ── */
+  .capture{background:var(--ink);color:var(--paper);text-align:center;padding:64px 0}
+  .capture h2{font-size:1.6rem;margin-bottom:.4em}
+  .capture p{color:#b9c4bd;margin-bottom:1.6em}
+  .capture form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .capture input[type=email]{font-family:var(--sans);font-size:.95rem;padding:11px 14px;border-radius:var(--radius);border:1.5px solid #3a4a42;background:#20302a;color:var(--paper);min-width:260px}
+  .capture input::placeholder{color:#7d8a83}
+  .capture .btn-primary{border:none;cursor:pointer}
+
+  /* ── footer ── */
+  .site-footer{background:var(--ink);color:#b9c4bd;border-top:1px solid #2c3a33;padding:48px 0 40px;font-size:.85rem}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;margin-bottom:28px}
+  @media (max-width:640px){.footer-grid{grid-template-columns:1fr}}
+  .site-footer h4{font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);margin-bottom:.8em}
+  .site-footer ul{list-style:none}
+  .site-footer li{padding:.25em 0}
+  .site-footer a{color:var(--accent-bright);text-decoration:none}
+  .site-footer a:hover{text-decoration:underline}
+  .legal{border-top:1px solid #2c3a33;padding-top:20px;font-size:.78rem;color:#7d8a83}
+  .skip-link{position:absolute;left:-9999px;background:var(--ink);color:var(--paper);padding:10px 16px;z-index:100}
+  .skip-link:focus{left:8px;top:8px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ═══ HEADER ═══ -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Vitals and Volumes — home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="#17211c"/>
+        <path d="M4 16h6l2-7 4 14 3-9 2 2h7" fill="none" stroke="#3fd08a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">Vitals <span class="amp">&amp;</span> Volumes</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="workbook.html">Workbook</a></li>
+        <li><a href="quiz.html">Quiz Runner</a></li>
+        <!-- ETSY: swap href for your shop URL when it's live -->
+        <li><a href="#" title="Etsy shop — opening soon">Print Shop ↗</a></li>
+        <li><a class="btn btn-primary btn-sm" href="workbook.html">Get the workbook</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Nurse-built tools for medication math</p>
+    <h1>One method. Zero memorization. Units that cancel.</h1>
+    <p class="lede">Vitals &amp; Volumes makes precise, honest study tools for nursing students — dimensional-analysis workbooks, NCLEX-style quiz packs, and 3D-printed clinical implements. Built by someone currently inside the program, not a content farm.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="workbook.html">Get the workbook</a>
+      <a class="btn btn-ghost" href="quiz.html">Try the quiz runner</a>
+    </div>
+  </div>
+</section>
+
+<!-- ECG divider -->
+<svg class="ecg ecg-on-paper" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+  <path pathLength="1" d="M0,40 h60 q10,-16 20,0 h15 l5,6 l8,-34 l8,44 l6,-16 h25 q15,-20 30,0 h23 h60 q10,-16 20,0 h15 l5,6 l8,-34 l8,44 l6,-16 h25 q15,-20 30,0 h23 h60 q10,-16 20,0 h15 l5,6 l8,-34 l8,44 l6,-16 h25 q15,-20 30,0 h23 h60 q10,-16 20,0 h15 l5,6 l8,-34 l8,44 l6,-16 h25 q15,-20 30,0 h23 h60 q10,-16 20,0 h15 l5,6 l8,-34 l8,44 l6,-16 h25 q15,-20 30,0 h23 h60 q10,-16 20,0 h15 l5,6 l8,-34 l8,44 l6,-16 h25 q15,-20 30,0 h23"/>
+</svg>
+
+<!-- ═══ MOTTO BAND ═══ -->
+<section class="motto" style="padding-top:0;padding-bottom:0">
+  <svg class="ecg ecg-on-ink" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true" style="opacity:.5">
+    <path pathLength="1" d="M0,40 h60 q10,-16 20,0 h15 l5,6 l8,-34 l8,44 l6,-16 h25 q15,-20 30,0 h23 h60 q10,-16 20,0 h15 l5,6 l8,-34 l8,44 l6,-16 h25 q15,-20 30,0 h23 h60 q10,-16 20,0 h15 l5,6 l8,-34 l8,44 l6,-16 h25 q15,-20 30,0 h23 h60 q10,-16 20,0 h15 l5,6 l8,-34 l8,44 l6,-16 h25 q15,-20 30,0 h23 h60 q10,-16 20,0 h15 l5,6 l8,-34 l8,44 l6,-16 h25 q15,-20 30,0 h23 h60 q10,-16 20,0 h15 l5,6 l8,-34 l8,44 l6,-16 h25 q15,-20 30,0 h23 h60 q10,-16 20,0 h15 l5,6 l8,-34 l8,44 l6,-16 h25 q15,-20 30,0 h23"/>
+  </svg>
+  <div class="wrap" style="padding-top:40px;padding-bottom:56px">
+    <blockquote>&ldquo;If your units don&rsquo;t cancel to the unit you want, your equation is wrong &mdash; before arithmetic enters the conversation.&rdquo;</blockquote>
+    <cite>Leon Glaser &middot; the whole brand in one sentence</cite>
+  </div>
+</section>
+
+<!-- ═══ PRODUCTS ═══ -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">The shelf</p>
+      <h2>Three tools, one standard</h2>
+    </div>
+    <div class="cards">
+
+      <article class="card">
+        <span class="badge">Launch pricing</span>
+        <h3>Dimensional Analysis for Medication Math</h3>
+        <p>Six modules of DA drills: foundations, oral, parenteral, IV infusions, pediatric safety, and error-finding under pressure. Every problem has a grid. Every miss has a diagnostic table. One method, practiced until it&rsquo;s automatic.</p>
+        <p class="price">$14 early-bird &middot; $39 full workbook &middot; $59 Anki bundle</p>
+        <a class="link" href="workbook.html">View the workbook &rarr;</a>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-soon">In development</span>
+        <h3>NCLEX-Style Quiz Packs</h3>
+        <p>A local-first quiz runner that loads JSON question packs &mdash; one question at a time, rationale revealed only after you commit. Your pace, your device, no account, no subscription.</p>
+        <p class="price">Packs drop alongside the workbook launch</p>
+        <a class="link" href="quiz.html">Preview the runner &rarr;</a>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-soon">Etsy &mdash; opening soon</span>
+        <h3>3D-Printed Clinical Implements</h3>
+        <p>Hospital keychain tools designed and printed in-house &mdash; the implements that actually live on your badge reel. STL files on Etsy; print them yourself or grab a physical one.</p>
+        <!-- ETSY: swap href for your shop URL when it's live -->
+        <a class="link" href="#" aria-disabled="true">Shop opening soon</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ METHOD ═══ -->
+<section style="background:#f1eee5;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="method-grid">
+      <div>
+        <p class="kicker">The method</p>
+        <h2 style="font-size:clamp(1.6rem,4vw,2.1rem);margin:.3em 0 .5em">Start with the unit you want.</h2>
+        <p>Most medication-math resources teach you three methods and hope you remember the right setup. Dimensional analysis asks you to remember nothing: write what you know, anchor the unit your answer needs, and let the units walk you to the answer. A wrong setup doesn&rsquo;t hide &mdash; the leftover units <em>are</em> the error, exposed before you touch a calculator.</p>
+        <ol class="rules">
+          <li><strong>Anchor the unit you want</strong> on top of the first box &mdash; before you calculate, not after.</li>
+          <li><strong>Convert weight first</strong> (lb &rarr; kg) on any weight-based problem.</li>
+          <li><strong>Cancel diagonally</strong> &mdash; whatever survives is your answer&rsquo;s unit.</li>
+          <li><strong>Carry 3&ndash;4 decimals</strong> through intermediate steps. Round once, at the end.</li>
+        </ol>
+      </div>
+      <div class="example">
+        <p class="setup">Worked example &middot; order: 500 mg &middot; available: 250 mg tablets</p>
+        <p class="train">
+          500&nbsp;mg
+          <span aria-hidden="true">&times;</span>
+          <span class="frac"><span>1 tablet</span><span class="den"><del>250 mg</del></span></span>
+          <span aria-hidden="true">=</span>
+          <strong>2 tablets</strong>
+        </p>
+        <p class="caption">The units did the work. That&rsquo;s the whole method.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HONESTY ═══ -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Straight talk</p>
+      <h2>What this is &mdash; and what it isn&rsquo;t</h2>
+    </div>
+    <div class="honesty">
+      <div>
+        <h3>This IS</h3>
+        <ul>
+          <li>A drilling tool for one method, practiced until it&rsquo;s automatic</li>
+          <li>Written by someone currently inside the nursing program</li>
+          <li>Structured so missed problems reveal <em>patterns</em>, not just wrong answers</li>
+        </ul>
+      </div>
+      <div>
+        <h3>This ISN&rsquo;T</h3>
+        <ul>
+          <li>A substitute for your dosage calculation course</li>
+          <li>A replacement for your clinical instructor&rsquo;s guidance</li>
+          <li>A guarantee of a passing score (nothing is &mdash; including this sentence)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══ EMAIL CAPTURE ═══ -->
+<section class="capture">
+  <div class="wrap">
+    <h2>Launching soon</h2>
+    <p>One email at launch. No drip campaign, no &ldquo;final reminder.&rdquo;</p>
+    <!-- FORMSPREE: replace YOUR_FORM_ID after creating a free form at formspreen.io; or swap for Buttondown/other later -->
+    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <label for="email" class="skip-link">Email address</label>
+      <input id="email" type="email" name="email" placeholder="you@school.edu" required>
+      <button class="btn btn-primary" type="submit">Notify me</button>
+    </form>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Vitals &amp; Volumes</h4>
+        <p style="font-style:italic">&ldquo;If your units don&rsquo;t cancel to the unit you want, your equation is wrong &mdash; before arithmetic enters the conversation.&rdquo;</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="workbook.html">The Workbook</a></li>
+          <li><a href="quiz.html">Quiz Runner</a></li>
+          <li><a href="#" title="Etsy shop — opening soon">Print Shop (Etsy)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">Not affiliated with or endorsed by NCSBN. &ldquo;NCLEX&rdquo; is used descriptively. No guarantee of exam performance is made or implied. Drug information reflects common NCLEX-style testing conventions; always verify concentrations against your actual medication references and facility protocol.<br>&copy; 2026 Leon Glaser &middot; Vitals &amp; Volumes</p>
+  </div>
+</footer>
+
+</body>
+</html>
