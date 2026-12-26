@@ -165,7 +165,7 @@ footer.site{border-top:1px solid var(--line);padding:20px 0;font-size:.8rem;colo
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
   function startPack(p){
-    fetch(p.file).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(data){
+    fetch('packs/' + p.file).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(data){
       pack=data;order=data.questions.map(function(_,i){return i});idx=0;results=[];
       show('quiz');renderQuestion();
     }).catch(function(){$('#load-error').classList.remove('hidden');show('packs')});
