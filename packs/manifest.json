@@ -8,6 +8,14 @@
       "subtitle": "Module 1 — the unit train, weight-based orders, error-finding",
       "count": 8,
       "license": "free"
+    },
+    {
+      "id": "da-oral",
+      "file": "da-oral.json",
+      "title": "Dimensional Analysis: Oral Doses",
+      "subtitle": "Module 2 — metric & household conversions, weight-based orders, error-finding",
+      "count": 20,
+      "license": "free"
     }
   ]
 }
