@@ -1,0 +1,77 @@
+{
+  "id": "da-foundations",
+  "title": "Dimensional Analysis: Foundations",
+  "subtitle": "Module 1 — the unit train, weight-based orders, error-finding",
+  "version": "1.0.0",
+  "author": "Leon Glaser",
+  "license": "free",
+  "topics": ["med-calc", "dimensional-analysis"],
+  "questions": [
+    {
+      "id": "M1-1", "type": "numeric", "tag": "foundations", "difficulty": 1,
+      "prompt": "Order: 500 mg. Available: 250 mg tablets. How many tablets?",
+      "answer": 2, "unit": "tablets", "roundTo": "whole", "tolerance": 0.5,
+      "rationale": "500 mg × (1 tablet / 250 mg) = 2 tablets. The mg cancels; only 'tablets' survives — that's your anchor unit (Rule 1)."
+    },
+    {
+      "id": "M1-5", "type": "numeric", "tag": "metric-conversion", "difficulty": 1,
+      "prompt": "Order: 0.2 mg. Available: 100 mcg/mL. How many mL?",
+      "answer": 2, "unit": "mL", "roundTo": "whole", "tolerance": 0.5,
+      "rationale": "0.2 mg × (1000 mcg / 1 mg) × (1 mL / 100 mcg) = 2 mL. Convert mg→mcg first, then divide by the concentration."
+    },
+    {
+      "id": "M1-11", "type": "numeric", "tag": "weight-based", "difficulty": 2,
+      "prompt": "Order: 15 mg/kg. Patient weighs 88 lb. Available: 100 mg/mL. How many mL?",
+      "answer": 6, "unit": "mL", "roundTo": "whole", "tolerance": 0.5,
+      "rationale": "(1 mL / 100 mg) × (15 mg / 1 kg) × (1 kg / 2.2 lb) × 88 lb = 6 mL. The 2.2 is the fingerprint — skip lb→kg and you're off by exactly 2.2×."
+    },
+    {
+      "id": "M1-16", "type": "numeric", "tag": "rate", "difficulty": 3,
+      "prompt": "Order: 2 mg/hr. Available: 400 mg in 250 mL. What is the rate in mL/min?",
+      "answer": 0.021, "unit": "mL/min", "roundTo": "thousandth", "tolerance": 0.001,
+      "rationale": "(250 mL / 400 mg) × (2 mg / 1 hr) × (1 hr / 60 min) ≈ 0.021 mL/min. The rate factor carries TWO denominator units (mg and hr) — anchor mL/min first."
+    },
+    {
+      "id": "M1-18", "type": "numeric", "tag": "compound-denominator", "difficulty": 4,
+      "prompt": "Dopamine at 5 mcg/kg/min. Patient weighs 110 lb. Available: 400 mg in 250 mL. What is the pump rate in mL/hr?",
+      "answer": 9.4, "unit": "mL/hr", "roundTo": "tenth", "tolerance": 0.05,
+      "rationale": "(250 mL / 400 mg) × (1 mg / 1000 mcg) × (5 mcg / 1 kg·min) × (1 kg / 2.2 lb) × 110 lb × (60 min / 1 hr) = 9.4 mL/hr. The 5-factor family: the rate factor carries kg AND min in the denominator."
+    },
+    {
+      "id": "M1-21", "type": "choice", "tag": "error-finding", "difficulty": 3,
+      "prompt": "A classmate set up: 50 mg × (1000 mcg / 1 mg) × (2 mL / 50 mg) = [?] for an order of 50 mg with available 25 mg/mL. Where did it break?",
+      "options": [
+        "The setup is correct",
+        "The first conversion factor is inverted and unnecessary",
+        "The answer is off by 2.2×",
+        "The classmate rounded too early"
+      ],
+      "answer": 1,
+      "rationale": "WRONG. The problem starts in mg, not mcg — the 1000 mcg/1 mg factor shouldn't be there at all. Correct: 50 mg × (1 mL / 25 mg) = 2 mL."
+    },
+    {
+      "id": "M1-22", "type": "choice", "tag": "error-finding", "difficulty": 2,
+      "prompt": "Another student calculated: 88 lb × (2.2 kg / 1 lb) × … for a weight-based problem. What's wrong?",
+      "options": [
+        "The setup is correct",
+        "The weight factor is inverted — it should be (1 kg / 2.2 lb)",
+        "The student converted lb→kg twice",
+        "The student rounded too early"
+      ],
+      "answer": 1,
+      "rationale": "WRONG. (2.2 kg / 1 lb) is inverted — multiplying 88 lb by it yields lb²/kg, not kg. The factor must cancel lb: 88 lb × (1 kg / 2.2 lb) = 40 kg. Off by 2.2² ≈ 4.84×."
+    },
+    {
+      "id": "M1-25", "type": "choice", "tag": "error-finding", "difficulty": 2,
+      "prompt": "Student setup: 0.25 mg × (1000 mcg / 1 mg) × (1 mL / 100 mcg) = 2.5 mL. Is this correct?",
+      "options": [
+        "Correct — units cancel cleanly and 2.5 mL is right",
+        "Wrong — the first factor should be inverted",
+        "Wrong — the answer is 1000× off",
+        "Wrong — the student rounded too early"
+      ],
+      "answer": 0,
+      "rationale": "CORRECT. mg cancels against mg, mcg against mcg, mL survives — 2.5 mL. ~1 in 5 error-finding problems has no error; audit the units, not your expectations."
+    }
+  ]
+}
