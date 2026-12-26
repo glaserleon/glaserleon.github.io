@@ -3,18 +3,294 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vitals &amp; Volumes — Coming Soon</title>
+<title>Quiz Runner — Vitals &amp; Volumes</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317211c'/%3E%3Cpath d='M4 16h6l2-7 4 14 3-9 2 2h7' fill='none' stroke='%233fd08a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<style>body{font-family:Georgia,serif;background:#f8f6f1;color:#17211c;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;margin:0}
-main{max-width:34ch}h1{font-size:2rem;margin:.3em 0}p{color:#5a655e}a{color:#0c7a5c;font-weight:700}
-.kicker{font-family:-apple-system,'Segoe UI',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0c7a5c}</style>
+<style>
+:root{--paper:#f8f6f1;--card:#fffdf8;--ink:#17211c;--ink-soft:#5a655e;--accent:#0c7a5c;--accent-bright:#3fd08a;--line:#ddd8ca;--radius:8px;--serif:Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--serif);background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px;min-height:100vh;display:flex;flex-direction:column}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px;width:100%}
+header.site{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand-name{font-family:var(--sans);font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+.brand-name .amp{color:var(--accent);font-style:italic;font-family:var(--serif);letter-spacing:0}
+.back{font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+.back:hover{color:var(--accent)}
+main{flex:1;padding:48px 0 72px}
+.kicker{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;margin:.3em 0 .4em}
+.lede{color:var(--ink-soft);max-width:52ch}
+.btn{display:inline-block;font-family:var(--sans);font-weight:700;font-size:.85rem;letter-spacing:.04em;text-decoration:none;padding:11px 20px;border-radius:var(--radius);border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:transform .12s ease,background .12s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:#0a6a50}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.pack-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:24px;display:flex;flex-direction:column;gap:10px}
+.pack-card:hover{border-color:var(--accent)}
+.pack-card h2{font-size:1.3rem}
+.pack-meta{font-family:var(--sans);font-size:.8rem;color:var(--ink-soft);display:flex;gap:14px;flex-wrap:wrap}
+.progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:18px 0 6px}
+.progress>div{height:100%;background:var(--accent-bright);width:0;transition:width .25s ease}
+.qmeta{font-family:var(--sans);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);display:flex;gap:12px;align-items:center}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;margin-top:14px}
+.prompt{font-size:1.15rem;margin:.5em 0 1.2em}
+.options{display:flex;flex-direction:column;gap:10px}
+.opt{font-family:var(--sans);font-size:.95rem;text-align:left;padding:12px 16px;border:1.5px solid var(--line);border-radius:var(--radius);background:var(--paper);cursor:pointer;color:var(--ink);transition:border-color .12s}
+.opt:hover{border-color:var(--accent)}
+.opt.selected{border-color:var(--accent);background:#eef5f1}
+.opt.correct{border-color:var(--accent);background:#e3f3ec}
+.opt.incorrect{border-color:#b3402e;background:#f7e9e6}
+.opt:disabled{cursor:default}
+.numrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.numrow input{font-family:var(--sans);font-size:1.05rem;padding:10px 14px;border:1.5px solid var(--line);border-radius:var(--radius);background:var(--paper);color:var(--ink);width:160px}
+.numrow input:focus{outline:2px solid var(--accent);outline-offset:2px}
+.unit{font-family:var(--sans);font-weight:700;color:var(--ink-soft)}
+.feedback{margin-top:18px;padding:16px 18px;border-radius:var(--radius);border:1.5px solid var(--line);display:none}
+.feedback.show{display:block}
+.feedback.good{border-color:var(--accent);background:#eef5f1}
+.feedback.bad{border-color:#b3402e;background:#f7e9e6}
+.feedback .verdict{font-family:var(--sans);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4em}
+.feedback.good .verdict{color:var(--accent)}
+.feedback.bad .verdict{color:#b3402e}
+.actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.hidden{display:none!important}
+.score-big{font-size:clamp(2.4rem,8vw,4rem);font-weight:700;color:var(--accent);line-height:1}
+.miss{border-top:1px dashed var(--line);padding:14px 0}
+.miss summary{cursor:pointer;font-family:var(--sans);font-weight:600;font-size:.9rem}
+.miss p{margin-top:.5em;color:var(--ink-soft);font-size:.95rem}
+.notice{border:1.5px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:24px;background:var(--card);font-size:.95rem;color:var(--ink-soft)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85em;background:#efece2;padding:.1em .35em;border-radius:4px}
+footer.site{border-top:1px solid var(--line);padding:20px 0;font-size:.8rem;color:var(--ink-soft);text-align:center}
+</style>
 </head>
 <body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#17211c"/><path d="M4 16h6l2-7 4 14 3-9 2 2h7" fill="none" stroke="#3fd08a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">Vitals <span class="amp">&amp;</span> Volumes</span>
+    </a>
+    <a class="back" href="index.html">&larr; Home</a>
+  </div>
+</header>
+
 <main>
-  <p class="kicker">Vitals &amp; Volumes</p>
-  <h1><!-- Workbook / Quiz Runner --></h1>
-  <p>This page is being built. Check back soon — or head home and join the launch list.</p>
-  <p><a href="index.html">&larr; Back to the landing page</a></p>
+  <div class="wrap">
+
+    <!-- PACK SELECT -->
+    <section id="screen-packs">
+      <p class="kicker">Quiz Runner</p>
+      <h1>Pick a pack. One question at a time.</h1>
+      <p class="lede">No account, no timer, no streaks. Commit to an answer before the rationale shows — that's the whole discipline.</p>
+      <div id="pack-list"></div>
+      <div class="notice hidden" id="file-notice">
+        <strong>Local file mode:</strong> browsers block <code>fetch()</code> on <code>file://</code>, so packs won't load from a double-clicked file. Run a tiny server from the site folder — <code>python -m http.server 8000</code> — then open <code>http://localhost:8000/quiz.html</code>. On GitHub Pages this just works.
+      </div>
+      <div class="notice hidden" id="load-error">
+        <strong>Couldn't load packs.</strong> Check that <code>/packs/manifest.json</code> exists and is valid JSON.
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="screen-quiz" class="hidden">
+      <div class="qmeta"><span id="q-count"></span><span id="q-tag"></span></div>
+      <div class="progress"><div id="progress-bar"></div></div>
+      <div class="qcard">
+        <p class="prompt" id="q-prompt"></p>
+        <div class="options" id="q-options"></div>
+        <div class="numrow hidden" id="q-numrow">
+          <label for="q-answer" class="hidden">Your answer</label>
+          <input id="q-answer" type="text" inputmode="decimal" autocomplete="off">
+          <span class="unit" id="q-unit"></span>
+        </div>
+        <div class="feedback" id="q-feedback">
+          <p class="verdict" id="q-verdict"></p>
+          <p id="q-rationale"></p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="btn-commit">Commit</button>
+          <button class="btn hidden" id="btn-next">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="screen-results" class="hidden">
+      <p class="kicker">Result</p>
+      <p class="score-big" id="score-big"></p>
+      <p class="lede" id="score-note"></p>
+      <div id="miss-list"></div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-retry">Retry missed</button>
+        <button class="btn" id="btn-back">Back to packs</button>
+      </div>
+    </section>
+
+  </div>
 </main>
+
+<footer class="site">
+  <div class="wrap"><p>Free, open, no account. Vitals &amp; Volumes &middot; <a href="index.html" style="color:var(--accent)">vitalsandvolumes.com</a></p></div>
+</footer>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var packs=[],pack=null,order=[],idx=0,results=[],committed=false;
+  var screens={packs:$('#screen-packs'),quiz:$('#screen-quiz'),results:$('#screen-results')};
+
+  function show(name){for(var k in screens)screens[k].classList.toggle('hidden',k!==name)}
+  function bestKey(id){return 'vv_best_'+id}
+  function getBest(id){try{return JSON.parse(localStorage.getItem(bestKey(id)))}catch(e){return null}}
+  function setBest(id,score,total){try{var b=getBest(id);if(!b||score/total>b.score/total)localStorage.setItem(bestKey(id),JSON.stringify({score:score,total:total,date:Date.now()}))}catch(e){}}
+
+  function renderPackList(){
+    var list=$('#pack-list');list.innerHTML='';
+    if(!packs.length){$('#load-error').classList.remove('hidden');return}
+    packs.forEach(function(p){
+      var best=getBest(p.id);
+      var card=document.createElement('div');card.className='pack-card';
+      card.innerHTML='<h2></h2><p style="color:var(--ink-soft)"></p>'+
+        '<div class="pack-meta"><span>'+p.count+' questions</span><span>'+esc(p.license||'free')+'</span>'+(best?'<span>Best: '+best.score+'/'+best.total+'</span>':'')+'</div>';
+      card.querySelector('h2').textContent=p.title;
+      card.querySelector('p').textContent=p.subtitle||'';
+      var btn=document.createElement('button');btn.className='btn btn-primary';btn.textContent='Start';
+      btn.addEventListener('click',function(){startPack(p)});
+      card.appendChild(btn);list.appendChild(card);
+    });
+  }
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+  function startPack(p){
+    fetch(p.file).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(data){
+      pack=data;order=data.questions.map(function(_,i){return i});idx=0;results=[];
+      show('quiz');renderQuestion();
+    }).catch(function(){$('#load-error').classList.remove('hidden');show('packs')});
+  }
+
+  function currentQ(){return pack.questions[order[idx]]}
+
+  function renderQuestion(){
+    var q=currentQ();committed=false;
+    $('#q-count').textContent='Question '+(idx+1)+' of '+order.length;
+    $('#q-tag').textContent=q.tag||'';
+    $('#progress-bar').style.width=(idx/order.length*100)+'%';
+    $('#q-prompt').textContent=q.prompt;
+    $('#q-feedback').className='feedback';
+    $('#btn-commit').disabled=false;$('#btn-commit').textContent='Commit';
+    $('#btn-next').classList.add('hidden');
+
+    var opts=$('#q-options');opts.innerHTML='';
+    var numrow=$('#q-numrow');numrow.classList.add('hidden');
+
+    if(q.type==='choice'){
+      q.options.forEach(function(text,i){
+        var b=document.createElement('button');b.className='opt';b.type='button';
+        b.textContent=(i+1)+'. '+text;b.dataset.i=i;
+        b.addEventListener('click',function(){selectOption(i)});
+        opts.appendChild(b);
+      });
+    }else{
+      $('#q-answer').value='';$('#q-unit').textContent=q.unit||'';
+      numrow.classList.remove('hidden');
+      $('#q-answer').focus();
+    }
+  }
+
+  function selectOption(i){
+    if(committed)return;
+    var opts=$('#q-options').children;
+    for(var j=0;j<opts.length;j++)opts[j].classList.toggle('selected',j===i);
+    $('#btn-commit').disabled=false;
+  }
+
+  function commit(){
+    if(committed)return;
+    var q=currentQ();var correct=false;var given='';
+    if(q.type==='choice'){
+      var sel=$('#q-options').querySelector('.opt.selected');
+      if(!sel)return;
+      var i=parseInt(sel.dataset.i,10);given=q.options[i];
+      correct=(i===q.answer);
+      var opts=$('#q-options').children;
+      for(var j=0;j<opts.length;j++){
+        opts[j].disabled=true;
+        if(j===q.answer)opts[j].classList.add('correct');
+        else if(j===i&&!correct)opts[j].classList.add('incorrect');
+      }
+    }else{
+      var raw=$('#q-answer').value.trim().replace(/,/g,'');
+      if(raw===''||isNaN(parseFloat(raw))){$('#q-answer').focus();return}
+      var val=parseFloat(raw);given=val+' '+(q.unit||'');
+      var tol=(typeof q.tolerance==='number')?q.tolerance:0.5;
+      correct=Math.abs(val-q.answer)<=tol;
+    }
+    committed=true;
+    results.push({q:q,given:given,correct:correct});
+    $('#q-feedback').className='feedback show '+(correct?'good':'bad');
+    $('#q-verdict').textContent=correct?'Correct':'Incorrect';
+    $('#q-rationale').textContent=q.rationale||'';
+    $('#btn-commit').classList.add('hidden');
+    $('#btn-next').classList.remove('hidden');
+    $('#btn-next').textContent=(idx===order.length-1)?'Finish':'Next';
+    $('#btn-next').focus();
+  }
+
+  function next(){
+    if(idx===order.length-1){finish();return}
+    idx++;renderQuestion();
+  }
+
+  function finish(){
+    var score=results.filter(function(r){return r.correct}).length;
+    setBest(pack.id,score,order.length);
+    $('#progress-bar').style.width='100%';
+    $('#score-big').textContent=score+' / '+order.length;
+    $('#score-note').textContent=score===order.length?'Clean sweep. The units cancelled every time.':(score/order.length>=0.7?'Solid. Review the misses below — patterns, not just wrong answers.':'Work the grid. Every miss below has a diagnostic pattern.');
+    var miss=$('#miss-list');miss.innerHTML='';
+    results.forEach(function(r){
+      if(r.correct)return;
+      var d=document.createElement('details');d.className='miss';
+      var exp=(r.q.type==='numeric')?(r.q.answer+' '+(r.q.unit||'')):r.q.options[r.q.answer];
+      d.innerHTML='<summary></summary><p><strong>Your answer:</strong> '+esc(r.given||'(none)')+'<br><strong>Correct:</strong> '+esc(exp)+'<br><strong>Why:</strong> '+esc(r.q.rationale||'')+'</p>';
+      d.querySelector('summary').textContent=r.q.prompt;
+      miss.appendChild(d);
+    });
+    show('results');
+  }
+
+  $('#btn-commit').addEventListener('click',commit);
+  $('#btn-next').addEventListener('click',next);
+  $('#btn-retry').addEventListener('click',function(){
+    var missed=results.map(function(r,i){return i}).filter(function(i){return !results[i].correct});
+    if(!missed.length){show('packs');return}
+    order=missed.map(function(i){return results[i].q?pack.questions.indexOf(results[i].q):i});
+    // simpler: rebuild order from missed question objects
+    order=missed.map(function(i){return pack.questions.indexOf(results[i].q)});
+    idx=0;results=[];show('quiz');renderQuestion();
+  });
+  $('#btn-back').addEventListener('click',function(){show('packs');renderPackList()});
+
+  document.addEventListener('keydown',function(e){
+    if(screens.quiz.classList.contains('hidden'))return;
+    if(e.key==='Enter'){e.preventDefault();committed?next():commit();return}
+    var q=currentQ();
+    if(q&&q.type==='choice'&&!committed&&/^[1-9]$/.test(e.key)){
+      var i=parseInt(e.key,10)-1;
+      if(i<q.options.length)selectOption(i);
+    }
+  });
+  $('#q-answer').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();commit()}});
+
+  // init
+  if(location.protocol==='file:'){$('#file-notice').classList.remove('hidden')}
+  fetch('packs/manifest.json?v='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(m){packs=m.packs||[];renderPackList()})
+    .catch(function(){if(location.protocol!=='file:')$('#load-error').classList.remove('hidden')});
+})();
+</script>
 </body>
 </html>
