@@ -2,6 +2,54 @@
   "version": 1,
   "packs": [
     {
+      "id": "nr304-quiz-1",
+      "file": "nr304-quiz-1.json",
+      "title": "NR 304 Quiz 1 — Practice Questions",
+      "subtitle": "Ch 21 - Peripheral Vascular & Lymphatic Systems",
+      "count": 88,
+      "license": "free"
+    },
+    {
+      "id": "nr304-quiz-2",
+      "file": "nr304-quiz-2.json",
+      "title": "NR 304 Quiz 2 — Practice Questions",
+      "subtitle": "Ch 22, 26, 24 - Abdomen, Rectum & Prostate, Neurologic",
+      "count": 357,
+      "license": "free"
+    },
+    {
+      "id": "nr304-quiz-3",
+      "file": "nr304-quiz-3.json",
+      "title": "NR 304 Quiz 3 — Practice Questions",
+      "subtitle": "Ch 23, 18, 27, 25, 26 - Musculoskeletal, Lymphatic, Genitourinary",
+      "count": 546,
+      "license": "free"
+    },
+    {
+      "id": "nr304-exam-1",
+      "file": "nr304-exam-1.json",
+      "title": "NR 304 Exam 1 — Practice Questions",
+      "subtitle": "Ch 21, 22, 26 - Vascular, Abdomen, Rectal & Prostate",
+      "count": 258,
+      "license": "free"
+    },
+    {
+      "id": "nr304-exam-2",
+      "file": "nr304-exam-2.json",
+      "title": "NR 304 Exam 2 — Practice Questions",
+      "subtitle": "Ch 24, 23 - Neurologic & Musculoskeletal",
+      "count": 356,
+      "license": "free"
+    },
+    {
+      "id": "nr304-exam-3",
+      "file": "nr304-exam-3.json",
+      "title": "NR 304 Exam 3 — Practice Questions",
+      "subtitle": "Ch 18, 27, 25, 26, 28, 29 - Complete Adult & Pediatric Assessment",
+      "count": 467,
+      "license": "free"
+    },
+    {
       "id": "da-foundations",
       "file": "da-foundations.json",
       "title": "Dimensional Analysis: Foundations",
