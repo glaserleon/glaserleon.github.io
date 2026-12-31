@@ -50,6 +50,62 @@
       "license": "free"
     },
     {
+      "id": "nr226-quiz-1",
+      "file": "nr226-quiz-1.json",
+      "title": "NR 226 Quiz 1 — Practice Questions",
+      "subtitle": "Ch 15-20 - Clinical Judgment",
+      "count": 414,
+      "license": "free"
+    },
+    {
+      "id": "nr226-quiz-2",
+      "file": "nr226-quiz-2.json",
+      "title": "NR 226 Quiz 2 — Practice Questions",
+      "subtitle": "Ch 21-23 - Managing Patient Care",
+      "count": 181,
+      "license": "free"
+    },
+    {
+      "id": "nr226-exam-1",
+      "file": "nr226-exam-1.json",
+      "title": "NR 226 Exam 1 — Practice Questions",
+      "subtitle": "Ch 15-23, 42 - Modules 1-3",
+      "count": 828,
+      "license": "free"
+    },
+    {
+      "id": "nr226-quiz-3",
+      "file": "nr226-quiz-3.json",
+      "title": "NR 226 Quiz 3 — Practice Questions",
+      "subtitle": "Ch 43-44 - Sleep, Rest & Pain",
+      "count": 260,
+      "license": "free"
+    },
+    {
+      "id": "nr226-quiz-4",
+      "file": "nr226-quiz-4.json",
+      "title": "NR 226 Quiz 4 — Practice Questions",
+      "subtitle": "Ch 14, 36, 37 - Aging & Coping",
+      "count": 267,
+      "license": "free"
+    },
+    {
+      "id": "nr226-quiz-5",
+      "file": "nr226-quiz-5.json",
+      "title": "NR 226 Quiz 5 — Practice Questions",
+      "subtitle": "Ch 50 - Perioperative",
+      "count": 125,
+      "license": "free"
+    },
+    {
+      "id": "nr226-exam-2",
+      "file": "nr226-exam-2.json",
+      "title": "NR 226 Exam 2 — Practice Questions",
+      "subtitle": "Ch 43, 44, 14, 36, 37, 50, 47 - Modules 4-7",
+      "count": 804,
+      "license": "free"
+    },
+    {
       "id": "da-foundations",
       "file": "da-foundations.json",
       "title": "Dimensional Analysis: Foundations",
